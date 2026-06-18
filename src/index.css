@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  /* ── Core backgrounds — deep space dark blue-black ── */
+  --color-space-bg:       #04080F;   /* near-black with blue tint  */
+  --color-space-surface:  #07111F;   /* panels                     */
+  --color-space-surface2: #0D1E35;   /* elevated surfaces          */
+  --color-space-border:   #1A3A5C;   /* subtle blue-steel border   */
+
+  /* ── Primary accent — electric blue (replaces purple) ── */
+  --color-g3:       #2563EB;
+  --color-g3-light: #EFF6FF;
+  --color-g3-dark:  #1D4ED8;
+
+  /* ── Module accent colors (keep vibrant for game clarity) ── */
+  --color-m1: #2563EB;   /* blue     */
+  --color-m2: #10B981;   /* teal     */
+  --color-m3: #F59E0B;   /* amber    */
+  --color-m4: #EF4444;   /* red      */
+  --color-mf: #6366F1;   /* indigo   */
+
+  /* ── Bloom level badge colors ── */
+  --color-l1: #3B82F6;
+  --color-l2: #2563EB;
+  --color-l3: #10B981;
+  --color-l4: #F59E0B;
+  --color-l5: #EF4444;
+  --color-l6: #8B5CF6;
+
+  /* ── UI tokens ── */
+  --color-star-gold:  #FBBF24;
+  --color-star-empty: #0D1E35;
+
+  --font-nunito: 'Nunito', sans-serif;
+
+  --radius-card:  14px;
+  --radius-panel: 20px;
+}
+
+/* ── Base reset ─────────────────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-nunito);
+  background-color: var(--color-space-bg);
+  color: #CBD5E1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Touch targets ──────────────────────────────────────────────────────── */
+button, [role="button"], a {
+  min-width: 48px;
+  min-height: 48px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track  { background: var(--color-space-surface); }
+::-webkit-scrollbar-thumb  { background: var(--color-space-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-g3); }
+
+/* ── Blockly workspace overrides ────────────────────────────────────────── */
+.blocklyMainBackground    { fill: var(--color-space-bg)      !important; }
+.blocklyToolboxDiv        { background-color: var(--color-space-surface) !important; }
+.blocklyFlyoutBackground  { fill: var(--color-space-surface2) !important; }
+.blocklyTreeLabel         { color: #CBD5E1 !important; font-family: var(--font-nunito) !important; }
+
+/* ── Shooting-star animations (keyframes only; elements live in SpaceBackground) ── */
+@keyframes shoot {
+  0%   { transform: translateX(0) translateY(0) scaleX(1); opacity: 0; }
+  5%   { opacity: 1; }
+  80%  { opacity: 0.8; }
+  100% { transform: translateX(600px) translateY(300px) scaleX(0.3); opacity: 0; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: var(--star-base-opacity, 0.3); }
+  50%       { opacity: 0.05; }
+}
+
+@keyframes planet-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
